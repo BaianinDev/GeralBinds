@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeralBinds Creator | BaianinDev</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#111118;--surface2:#181822;--border:#2a2a3c;--cyan:#2dd4bf;--cyan-dark:#14b8a6;--pink:#f472b6;--text:#f1f5f9;--muted:#6b7280}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;background-image:radial-gradient(circle at 10% 20%,rgba(45,212,191,0.06) 0%,transparent 50%)}
+header{padding:18px 28px;border-bottom:1px solid var(--border);background:rgba(10,10,15,0.85);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+h1{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;background:linear-gradient(135deg,#2dd4bf,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.badge{font-size:10px;background:rgba(45,212,191,0.12);color:var(--cyan);padding:3px 10px;border-radius:40px;display:inline-block;margin-top:5px}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:20px 22px;transition:all .2s}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.section-num{width:32px;height:32px;background:linear-gradient(135deg,var(--cyan-dark),var(--cyan));border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;font-family:'Space Grotesk'}
+.section-name{font-family:'Space Grotesk';font-size:19px;font-weight:700}
+.desc{font-size:12px;color:var(--muted);margin-bottom:16px;padding-left:44px;line-height:1.4}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.field{flex:1;min-width:110px;display:flex;flex-direction:column;gap:5px}
+.field-label{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.8px}
+input{background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:11px 13px;color:var(--text);font-family:'Inter';font-size:13px;font-weight:500;outline:none;transition:all .2s;width:100%}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(45,212,191,0.2)}
+.vkb{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:12px;margin:14px 0 6px}
+.krow{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:7px}
+.key{background:#1e1e2a;border:1px solid var(--border);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;transition:.1s;font-family:'Inter';min-width:44px;text-align:center;color:var(--text)}
+.key:hover{background:rgba(45,212,191,0.15);border-color:var(--cyan);transform:translateY(-1px)}
+.key.special{background:#14141e;color:var(--cyan);font-size:10px;padding:7px 9px}
+.symbols{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.sym{background:rgba(45,212,191,0.08);border:1px solid rgba(45,212,191,0.25);border-radius:30px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;color:var(--cyan);transition:.15s}
+.sym:hover{background:rgba(45,212,191,0.2);transform:translateY(-1px)}
+.toggle{display:flex;align-items:center;gap:14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:18px;padding:12px 16px;cursor:pointer;margin-top:14px}
+.toggle.active{border-color:var(--cyan);background:rgba(45,212,191,0.06)}
+.toggle-switch{width:44px;height:24px;background:var(--border);border-radius:30px;position:relative;transition:.2s}
+.toggle-switch:after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .2s}
+.toggle.active .toggle-switch{background:var(--cyan)}
+.toggle.active .toggle-switch:after{transform:translateX(20px)}
+.colors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.color-opt{background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:7px 9px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:12px;transition:.15s}
+.color-opt:hover{transform:translateY(-1px);border-color:var(--cyan)}
+.color-opt.selected{border-color:var(--cyan);background:rgba(45,212,191,0.1);box-shadow:0 0 0 1px var(--cyan)}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.status{padding:10px 14px;border-radius:16px;font-size:11px;font-weight:700;margin:12px 0 6px;display:flex;align-items:center;gap:8px}
+.status.idle{background:rgba(107,114,128,0.08);border:1px solid var(--border);color:var(--muted)}
+.status.active{background:rgba(45,212,191,0.1);border:1px solid rgba(45,212,191,0.3);color:var(--cyan)}
+.words-area{display:flex;flex-wrap:wrap;gap:7px;padding:8px 0;min-height:52px}
+.word{background:var(--surface2);border:1.5px solid var(--border);border-radius:36px;padding:6px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.12s;position:relative}
+.word:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.word.colored{padding-right:26px}
+.word-remove{position:absolute;top:-6px;right:-6px;width:16px;height:16px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:white;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.3)}
+.preview{border:1.5px solid var(--border);border-radius:16px;padding:14px;background:var(--bg);margin-top:14px;position:relative}
+.preview:before{content:'PREVIEW';position:absolute;top:8px;right:12px;font-size:8px;font-weight:800;letter-spacing:1px;color:rgba(45,212,191,0.3)}
+.preview-text{font-size:15px;font-weight:800;font-family:'Inter';line-height:1.4}
+.output-card{background:linear-gradient(135deg,var(--surface),#0d0d15);border:1.5px solid var(--cyan);border-radius:26px;padding:20px;box-shadow:0 0 22px rgba(45,212,191,0.1)}
+.output-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.output-header h3{font-family:'Space Grotesk';font-size:17px;color:var(--cyan)}
+.copy-btn{background:linear-gradient(135deg,var(--cyan-dark),var(--cyan));border:none;padding:8px 20px;border-radius:40px;font-weight:800;font-size:12px;color:#0a0a0f;cursor:pointer;transition:.2s}
+.copy-btn:hover{transform:scale(1.02);box-shadow:0 4px 12px rgba(45,212,191,0.3)}
+.output-code{background:#0a0a0e;border:1px solid var(--border);border-radius:16px;padding:14px;font-family:'Courier New',monospace;font-size:11px;word-break:break-all;color:var(--cyan);line-height:1.5}
+.add-anim{background:rgba(45,212,191,0.08);border:1.5px dashed rgba(45,212,191,0.4);border-radius:20px;padding:8px 16px;color:var(--cyan);font-weight:800;font-size:12px;cursor:pointer;width:100%;margin-top:10px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-anim:hover{background:rgba(45,212,191,0.16);border-color:var(--cyan)}
+.extra-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.remove-ext{background:rgba(244,114,182,0.15);border:1px solid rgba(244,114,182,0.4);color:var(--pink);border-radius:12px;width:32px;height:32px;font-weight:800;cursor:pointer;font-size:16px;transition:.15s}
+.unbind-helper{background:rgba(107,114,128,0.06);border:1px solid var(--border);border-radius:16px;padding:10px 14px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.unbind-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.unbind-cmd{background:#0a0a0e;padding:5px 10px;border-radius:10px;font-family:'Courier New',monospace;font-size:11px;color:var(--cyan);border:1px solid var(--border)}
+footer{text-align:center;padding:24px 20px 28px;border-top:1px solid var(--border);margin-top:10px}
+.footer-name{font-family:'Space Grotesk';font-size:18px;font-weight:600;color:var(--cyan);letter-spacing:-0.3px}
+.footer-year{font-size:12px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.colors-grid{grid-template-columns:repeat(2,1fr)}.card{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header><div><h1>GeralBinds Creator</h1><div class="badge">Facilitando a criação de suas Binds</div></div></header>
+<main>
+<div class="card">
+<div class="section-title"><div class="section-num">1</div><div class="section-name">Configuração</div></div>
+<div class="row"><div class="field"><div class="field-label">⌨️ TECLA</div><input type="text" id="tecla" placeholder="F5"></div><div class="field"><div class="field-label">🔤 TAMANHO</div><input type="text" id="tamanho" value="30"></div><div class="field"><div class="field-label">🕺 ANIMAÇÃO</div><input type="text" id="animacao" placeholder="e dancar"></div></div>
+<div class="vkb"><div class="krow" id="rowFunc"></div><div class="krow" id="rowNumPad"></div><div class="krow" id="rowLetters1"></div><div class="krow" id="rowLetters2"></div><div class="krow" id="rowLetters3"></div></div>
+<div id="extraContainer"></div>
+<button class="add-anim" id="addExtraBtn"><span>+</span> Adicionar animação extra</button>
+<div class="toggle" id="semTextoToggle"><div class="toggle-switch"></div><div><strong>Bind sem texto</strong><div style="font-size:10px;color:var(--muted)">Somente animação, sem mensagem no chat</div></div></div>
+</div>
+
+<div id="textBlock" class="card">
+<div class="section-title"><div class="section-num">2</div><div class="section-name">Mensagem</div></div>
+<input type="text" id="textoBase" value="teu texto aqui">
+<div class="symbols"><span class="sym" data-add="⭐">⭐</span><span class="sym" data-add="❤️">❤️</span><span class="sym" data-add="✨">✨</span></div>
+</div>
+
+<div id="colorBlock" class="card">
+<div class="section-title"><div class="section-num">3</div><div class="section-name">Colorir palavras</div></div>
+<div class="desc">Clique numa cor → depois clique nas palavras para aplicar</div>
+<div class="colors-grid" id="paletaCores"></div>
+<div class="status idle" id="statusMsg"><span>🎨</span><span id="statusTxt">Selecione uma cor</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px"><div class="field-label">🖱️ PALAVRAS</div><button id="limparCoresBtn" style="background:transparent;border:1px solid var(--border);border-radius:30px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer">✕ LIMPAR</button></div>
+<div class="words-area" id="palavrasContainer"><span style="color:var(--muted);font-size:12px">✏️ Digite o texto acima</span></div>
+<div class="preview"><div class="preview-text" id="previewMsg"><span style="color:var(--muted)">Pré-visualização</span></div></div>
+</div>
+
+<div class="output-card"><div class="output-header"><h3>⚡ COMANDO FINAL</h3><button class="copy-btn" id="copiarBtn">📋 COPIAR</button></div><div class="output-code" id="comandoFinal"></div>
+<div class="unbind-helper"><span class="unbind-label">🔓 PARA REMOVER A BIND DESSA TECLA:</span><span class="unbind-cmd" id="unbindCmd">unbind keyboard "F5"</span><button id="copyUnbindBtn" style="background:transparent;border:1px solid var(--border);border-radius:12px;padding:4px 12px;font-size:10px;color:var(--cyan);cursor:pointer">📋</button></div>
+</div>
+</main>
+<footer><div class="footer-name">desenvolvido por BaianinDev</div>
+<div class="footer-year">© sempre ajudando. 2026</div></footer>
+<script>
+const CORES = [
+ {cod:'~y~', hex:'#eab308', nome:'Amarelo'},{cod:'~r~', hex:'#ef4444', nome:'Vermelho'},
+ {cod:'~g~', hex:'#22c55e', nome:'Verde'},{cod:'~b~', hex:'#3b82f6', nome:'Azul'},
+ {cod:'~q~', hex:'#ec4899', nome:'Rosa'},{cod:'~p~', hex:'#a855f7', nome:'Roxo'},
+ {cod:'~o~', hex:'#f97316', nome:'Laranja'},{cod:'~w~', hex:'#f9f9f9', nome:'Branco'}
+];
+let palavras = [], coresPalavras = {}, corSelecionada = null, extraCount = 0;
+
+function renderPaleta(){ const grid=document.getElementById('paletaCores'); grid.innerHTML=''; CORES.forEach(c=>{ const btn=document.createElement('div'); btn.className='color-opt'; btn.dataset.cod=c.cod; btn.innerHTML=`<div class="dot" style="background:${c.hex}"></div><span>${c.nome}</span>`; btn.onclick=()=>selecionarCor(btn,c.cod); grid.appendChild(btn); }); }
+function selecionarCor(btn,cod){ if(corSelecionada===cod){ btn.classList.remove('selected'); corSelecionada=null; document.getElementById('statusMsg').className='status idle'; document.getElementById('statusTxt').innerText='Nenhuma cor selecionada'; } else{ document.querySelectorAll('.color-opt').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); corSelecionada=cod; document.getElementById('statusMsg').className='status active'; document.getElementById('statusTxt').innerText=`${CORES.find(c=>c.cod===cod).nome} selecionada — clique nas palavras`; } }
+function limparCodigosFormatacao(texto){ return texto.replace(/~[a-z]+~/gi, ''); }
+function atualizarPalavras(){ const textoRaw=document.getElementById('textoBase').value; const textoSemCodigos=limparCodigosFormatacao(textoRaw); palavras=textoSemCodigos.split(' ').filter(w=>w.length>0); Object.keys(coresPalavras).forEach(k=>{ if(parseInt(k)>=palavras.length) delete coresPalavras[k]; }); const container=document.getElementById('palavrasContainer'); container.innerHTML=''; if(palavras.length===0){ container.innerHTML='<span style="color:var(--muted);font-size:12px">✏️ Digite o texto acima</span>'; document.getElementById('previewMsg').innerHTML='<span style="color:var(--muted)">Nenhum texto</span>'; atualizarComando(); return; }
+ palavras.forEach((pal,i)=>{ const chip=document.createElement('div'); chip.className='word'; const cor=coresPalavras[i]; if(cor){ chip.classList.add('colored'); chip.style.background=`${CORES.find(c=>c.cod===cor).hex}22`; chip.style.borderColor=CORES.find(c=>c.cod===cor).hex; chip.style.color='#fff'; const remover=document.createElement('div'); remover.className='word-remove'; remover.textContent='×'; remover.onclick=(e)=>{ e.stopPropagation(); delete coresPalavras[i]; atualizarPalavras(); }; chip.appendChild(remover); } chip.appendChild(document.createTextNode(pal)); chip.onclick=()=>aplicarCor(i); container.appendChild(chip); }); atualizarPreview(); atualizarComando(); }
+function aplicarCor(i){ if(!corSelecionada){ document.getElementById('statusMsg').className='status idle'; document.getElementById('statusTxt').innerText='⚠️ Selecione uma cor primeiro'; return; } if(coresPalavras[i]===corSelecionada) delete coresPalavras[i]; else coresPalavras[i]=corSelecionada; atualizarPalavras(); }
+function atualizarPreview(){ if(palavras.length===0) return; let html=''; palavras.forEach((p,i)=>{ const cor=coresPalavras[i]; const corHex=cor? CORES.find(c=>c.cod===cor).hex:'#ffffff'; html+=`<span style="color:${corHex};font-weight:800">${escapeHtml(p)}</span> `; }); document.getElementById('previewMsg').innerHTML=html; }
+function construirTextoColorido(){ if(palavras.length===0) return ''; let resultado='', i=0; while(i<palavras.length){ const cor=coresPalavras[i]; if(cor){ let grupo=palavras[i], j=i+1; while(j<palavras.length && coresPalavras[j]===cor){ grupo+=' '+palavras[j]; j++; } resultado+=(resultado?' ':'')+cor+grupo+cor; i=j; } else{ resultado+=(resultado?' ':'')+palavras[i]; i++; } } return resultado; }
+function escapeHtml(s){ return s.replace(/[&<>]/g,m=>m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+function obterAnims(){ const main=document.getElementById('animacao').value.trim(); const extras=Array.from(document.querySelectorAll('#extraContainer input')).map(inp=>inp.value.trim()).filter(v=>v); const lista=[]; if(main) lista.push(main); lista.push(...extras); return lista; }
+function isSemTexto(){ return document.getElementById('semTextoToggle').classList.contains('active'); }
+function getTextoSemCodigosVisiveis(){ const raw=document.getElementById('textoBase').value; return limparCodigosFormatacao(raw); }
+function atualizarComando(){ const tecla=document.getElementById('tecla').value.trim()||'F5'; const tamanho=document.getElementById('tamanho').value.trim()||'30'; const anims=obterAnims(); const animStr=anims.length?anims.join(' ; '):'e dancar'; const unbindCmdText=`unbind keyboard "${tecla}"`;
+ document.getElementById('unbindCmd').innerText=unbindCmdText;
+ if(isSemTexto()){ document.getElementById('comandoFinal').textContent=`bind keyboard "${tecla}" "${animStr}"`; return; } let textoParaComando=''; if(palavras.length>0){ const colorido=construirTextoColorido(); if(colorido) textoParaComando=colorido; else textoParaComando=getTextoSemCodigosVisiveis(); } else{ textoParaComando=getTextoSemCodigosVisiveis()||'texto'; } document.getElementById('comandoFinal').textContent=`bind keyboard "${tecla}" "me ~HC_230~ <font size='${tamanho}'> <b><i><u>  ${textoParaComando} ; ${animStr}"`; }
+function toggleSemTexto(){ const toggle=document.getElementById('semTextoToggle'); toggle.classList.toggle('active'); const ativo=toggle.classList.contains('active'); document.getElementById('textBlock').style.opacity=ativo?'0.35':'1'; document.getElementById('colorBlock').style.opacity=ativo?'0.35':'1'; document.getElementById('textBlock').style.pointerEvents=ativo?'none':'auto'; document.getElementById('colorBlock').style.pointerEvents=ativo?'none':'auto'; atualizarComando(); }
+document.getElementById('semTextoToggle').addEventListener('click',toggleSemTexto);
+document.getElementById('limparCoresBtn').addEventListener('click',()=>{ coresPalavras={}; atualizarPalavras(); document.getElementById('statusMsg').className='status idle'; document.getElementById('statusTxt').innerText='Cores removidas'; });
+document.getElementById('copiarBtn').addEventListener('click',()=>{ const codigo=document.getElementById('comandoFinal').innerText; navigator.clipboard.writeText(codigo).then(()=>{ const btn=document.getElementById('copiarBtn'); btn.innerText='✅ COPIADO!'; setTimeout(()=>btn.innerText='📋 COPIAR',1800); }); });
+document.getElementById('copyUnbindBtn').addEventListener('click',()=>{ const unbindText=document.getElementById('unbindCmd').innerText; navigator.clipboard.writeText(unbindText).then(()=>{ const btn=document.getElementById('copyUnbindBtn'); btn.innerText='✅'; setTimeout(()=>btn.innerText='📋',1200); }); });
+document.getElementById('addExtraBtn').addEventListener('click',()=>{ extraCount++; const wrap=document.getElementById('extraContainer'); const div=document.createElement('div'); div.className='extra-row'; div.id=`extra_${extraCount}`; div.innerHTML=`<div class="field" style="flex:1"><div class="field-label">🎭 Extra ${extraCount}</div><input type="text" id="animExtra_${extraCount}" placeholder="e dancar"></div><button class="remove-ext" onclick="document.getElementById('extra_${extraCount}').remove();atualizarComando()">✕</button>`; wrap.appendChild(div); document.getElementById(`animExtra_${extraCount}`).addEventListener('input',atualizarComando); atualizarComando(); });
+document.getElementById('tecla').addEventListener('input',atualizarComando);
+document.getElementById('tamanho').addEventListener('input',atualizarComando);
+document.getElementById('animacao').addEventListener('input',atualizarComando);
+document.getElementById('textoBase').addEventListener('input',()=>atualizarPalavras());
+const FUNC_KEYS=['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'];
+const NUMPAD_KEYS=['1','2','3','4','5','6','7','8','9','0'];
+const R1=['Q','W','E','R','T','Y','U','I','O','P']; const R2=['A','S','D','F','G','H','J','K','L']; const R3=['Z','X','C','V','B','N','M'];
+function montarTeclado(){ const rowFunc=document.getElementById('rowFunc'); rowFunc.innerHTML=''; FUNC_KEYS.forEach(k=>{ const b=document.createElement('div'); b.className='key'; b.textContent=k; b.onclick=()=>{ document.getElementById('tecla').value=k; atualizarComando(); }; rowFunc.appendChild(b); }); const rowNum=document.getElementById('rowNumPad'); rowNum.innerHTML=''; NUMPAD_KEYS.forEach(k=>{ const b=document.createElement('div'); b.className='key'; b.textContent=`NP${k}`; b.onclick=()=>{ document.getElementById('tecla').value=`NUMPAD${k}`; atualizarComando(); }; rowNum.appendChild(b); }); const rowL1=document.getElementById('rowLetters1'); const rowL2=document.getElementById('rowLetters2'); const rowL3=document.getElementById('rowLetters3'); rowL1.innerHTML=''; rowL2.innerHTML=''; rowL3.innerHTML='';
+ R1.forEach(k=>{ const b=document.createElement('div'); b.className='key'; b.textContent=k; b.onclick=()=>{ document.getElementById('tecla').value=k; atualizarComando(); }; rowL1.appendChild(b); });
+ R2.forEach(k=>{ const b=document.createElement('div'); b.className='key'; b.textContent=k; b.onclick=()=>{ document.getElementById('tecla').value=k; atualizarComando(); }; rowL2.appendChild(b); });
+ R3.forEach(k=>{ const b=document.createElement('div'); b.className='key'; b.textContent=k; b.onclick=()=>{ document.getElementById('tecla').value=k; atualizarComando(); }; rowL3.appendChild(b); });
+ const sp=document.createElement('div'); sp.className='key special'; sp.textContent='ESPAÇO'; sp.onclick=()=>{ const inp=document.getElementById('tecla'); inp.value=inp.value+' '; atualizarComando(); }; const back=document.createElement('div'); back.className='key special'; back.textContent='⌫'; back.onclick=()=>{ const inp=document.getElementById('tecla'); inp.value=inp.value.slice(0,-1); atualizarComando(); }; rowL3.appendChild(sp); rowL3.appendChild(back); }
+document.querySelectorAll('.sym').forEach(sym=>{ sym.addEventListener('click',()=>{ const val=sym.dataset.add; document.getElementById('textoBase').value+=val; atualizarPalavras(); }); });
+montarTeclado(); renderPaleta(); atualizarPalavras(); atualizarComando();
+window.atualizarComando=atualizarComando;
+</script>
+</body>
+</html>
